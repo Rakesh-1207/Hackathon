@@ -41,3 +41,17 @@ npm start
 ```
 
 The Express server serves the built frontend from `frontend/dist` in production.
+
+## Render Deployment
+
+1. Push this repository to GitHub.
+2. In Render, create a new **Web Service** and connect the GitHub repo.
+3. Use these settings:
+	- Build command: `npm install && npm run build`
+	- Start command: `npm start`
+	- Root directory: leave blank because the repo root contains `package.json`
+4. Add the environment variables from `.env.example` in Render.
+5. Point the MySQL variables to a real MySQL provider such as Railway, Aiven, or another hosted MySQL service.
+6. Deploy the service. Render will give you a live URL like `https://your-app.onrender.com`.
+
+Important: Render does not provide the MySQL database itself here, so the app needs an external MySQL host. The backend reads `MYSQL_HOST`, `MYSQL_PORT`, `MYSQL_USER`, `MYSQL_PASSWORD`, and `MYSQL_DATABASE` from environment variables.
